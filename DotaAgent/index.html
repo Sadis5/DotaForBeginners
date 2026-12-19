@@ -419,9 +419,7 @@
         <div class="grid-4 reveal" id="heroes-grid">
           <button class="card hero-card" type="button" data-hero="pudge">
             <div class="hero-card-art pudge">
-              <div class="hero-avatar" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f89a9c" stroke-width="2" stroke-linecap="round"><path d="M12 3v6a5 5 0 0 0 5 5h1a3 3 0 0 1-3 7"/><circle cx="12" cy="3" r="2"/></svg>
-              </div>
+              <img class="hero-card-img" src="images/pudge.png" alt="Pudge" loading="lazy">
               <span class="pill pill-dire">Сила</span>
             </div>
             <div class="hero-card-body">
@@ -434,9 +432,7 @@
 
           <button class="card hero-card" type="button" data-hero="juggernaut">
             <div class="hero-card-art juggernaut">
-              <div class="hero-avatar" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e0b963" stroke-width="2" stroke-linecap="round"><path d="M4 20L20 4"/><path d="M14 4h6v6"/><path d="M5 13l6 6"/></svg>
-              </div>
+              <img class="hero-card-img" src="images/juggernaut.png" alt="Juggernaut" loading="lazy">
               <span class="pill pill-radiant">Ловкость</span>
             </div>
             <div class="hero-card-body">
@@ -449,9 +445,7 @@
 
           <button class="card hero-card" type="button" data-hero="cm">
             <div class="hero-card-art cm">
-              <div class="hero-avatar" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8cc5f8" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
-              </div>
+              <img class="hero-card-img" src="images/cm.png" alt="Crystal Maiden" loading="lazy">
               <span class="pill" style="background:rgba(70,155,232,0.16);color:#8cc5f8;border:1px solid rgba(70,155,232,0.35);">Интеллект</span>
             </div>
             <div class="hero-card-body">
@@ -464,9 +458,7 @@
 
           <button class="card hero-card" type="button" data-hero="invoker">
             <div class="hero-card-art invoker">
-              <div class="hero-avatar" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2"><circle cx="12" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
-              </div>
+              <img class="hero-card-img" src="images/invoker.png" alt="Invoker" loading="lazy">
               <span class="pill pill-gold">Универсальный</span>
             </div>
             <div class="hero-card-body">
@@ -489,6 +481,25 @@
           <p class="section-subtitle">
             За золото, полученное от крипов и сражений, герои покупают предметы. Они усиливают характеристики, открывают новые приёмы и помогают противодействовать конкретным врагам.
           </p>
+        </div>
+
+        <!-- Поиск по названию и описанию предмета -->
+        <div class="item-search-bar reveal">
+          <span class="item-search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="item-search"
+            class="item-search-input"
+            placeholder="Поиск по названию или описанию…"
+            aria-label="Поиск предметов по названию и описанию"
+            autocomplete="off"
+            spellcheck="false">
+          <button class="item-search-clear" id="item-search-clear" type="button" aria-label="Очистить поиск" hidden>&times;</button>
         </div>
 
         <!-- Фильтр категорий -->
@@ -646,6 +657,10 @@
             <span class="card-more">Открыть подробности →</span>
           </button>
         </div>
+
+        <p class="items-empty" id="items-empty" role="status" aria-live="polite" hidden>
+          По вашему запросу ничего не найдено. Попробуйте изменить текст или выбрать другую категорию.
+        </p>
 
         <div class="note-box reveal">
           <strong>Важно помнить:</strong> в Dota 2 нет универсального набора предметов на все случаи жизни. Один и тот же предмет может идеально подходить одному герою и почти не помогать другому — всегда смотри на состав вражеской команды и ход матча.

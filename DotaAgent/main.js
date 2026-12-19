@@ -295,25 +295,93 @@
         });
 
         /* =========================================
-           5. ФИЛЬТРАЦИЯ ПРЕДМЕТОВ
+           5. ФИЛЬТРАЦИЯ И ПОИСК ПРЕДМЕТОВ
            ========================================= */
         const filterButtons = document.querySelectorAll(".filter-btn");
         const itemCards = document.querySelectorAll(".item-card");
+        const itemSearchInput = document.getElementById("item-search");
+        const itemSearchClear = document.getElementById("item-search-clear");
+        const itemsEmpty = document.getElementById("items-empty");
+        let activeCategory = "all";
+
+        // Приводим текст к нижнему регистру и заменяем «ё» на «е» для устойчивого поиска
+        function normalizeText(str) {
+          return (str || "").toLowerCase().replace(/ё/g, "е").trim();
+        }
+
+        // Текст для поиска: название + описание предмета
+        function getCardSearchText(card) {
+          const titleEl = card.querySelector(".item-title");
+          const descEl = card.querySelector(".item-desc");
+          const title = titleEl ? titleEl.textContent : "";
+          const desc = descEl ? descEl.textContent : "";
+          return normalizeText(title + " " + desc);
+        }
+
+        function updateClearButton() {
+          if (itemSearchClear && itemSearchInput) {
+            itemSearchClear.hidden = itemSearchInput.value.trim() === "";
+          }
+        }
+
+        // Объединяем фильтр по категории и текстовый поиск
+        function applyItemFilters() {
+          const query = normalizeText(itemSearchInput ? itemSearchInput.value : "");
+          let visibleCount = 0;
+
+          itemCards.forEach(function (card) {
+            const cats = (card.dataset.categories || "").split(" ");
+            const matchesCategory = activeCategory === "all" || cats.includes(activeCategory);
+            const matchesSearch = query === "" || getCardSearchText(card).indexOf(query) !== -1;
+            const show = matchesCategory && matchesSearch;
+
+            card.classList.toggle("hidden", !show);
+            if (show) visibleCount += 1;
+          });
+
+          if (itemsEmpty) {
+            itemsEmpty.hidden = visibleCount !== 0;
+          }
+        }
 
         filterButtons.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            const category = btn.dataset.category;
+            activeCategory = btn.dataset.category;
             filterButtons.forEach(function (b) {
               b.classList.toggle("active", b === btn);
             });
-
-            itemCards.forEach(function (card) {
-              const cats = (card.dataset.categories || "").split(" ");
-              const show = category === "all" || cats.includes(category);
-              card.classList.toggle("hidden", !show);
-            });
+            applyItemFilters();
           });
         });
+
+        if (itemSearchInput) {
+          itemSearchInput.addEventListener("input", function () {
+            updateClearButton();
+            applyItemFilters();
+          });
+
+          // Клавиша Esc внутри поля очищает запрос
+          itemSearchInput.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && itemSearchInput.value !== "") {
+              e.stopPropagation();
+              itemSearchInput.value = "";
+              updateClearButton();
+              applyItemFilters();
+            }
+          });
+        }
+
+        if (itemSearchClear) {
+          itemSearchClear.addEventListener("click", function () {
+            if (!itemSearchInput) return;
+            itemSearchInput.value = "";
+            updateClearButton();
+            applyItemFilters();
+            itemSearchInput.focus();
+          });
+        }
+
+        updateClearButton();
 
         /* =========================================
            6. МОДАЛЬНОЕ ОКНО (ГЕРОИ И ПРЕДМЕТЫ)
